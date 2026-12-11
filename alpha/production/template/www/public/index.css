@@ -49,9 +49,12 @@ hsv-canvas{
 /* Dashboard Layout */
 main-dashboard::part(canvas) {
   display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100vw;
   height: 100vh;
-  background: var(--bg);
+  background: var(--green);
+  color: var(--text);
 }
 
 /* Styling for main-lobby — Top-Center Card */

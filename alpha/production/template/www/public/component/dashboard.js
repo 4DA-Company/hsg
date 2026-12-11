@@ -5,14 +5,17 @@ export class Dashboard extends Component {
   }
 
   update(payload) {
+
     ['canvas'].forEach((id) => {
       this.get(id)?.update(payload);
-    });    
+    }); 
+    
+    this.render()
   }
 
   render() {
     this.shadowRoot.innerHTML = `
-      <hsg-canvas exportparts="target of css"></hsg-canvas>
+      <hsg-canvas part="canvas" exportparts="target of css"></hsg-canvas>
     `;
     this.listen();
   }

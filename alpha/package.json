@@ -11,6 +11,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "framework" : "file:./core/framework"
+    "framework" : "file:./core/framework",
+    "maya" : "file:./core/maya"
   }
 }

@@ -103,7 +103,7 @@ export class Lobby extends Component {
       <div class="container" part="container">
         <!-- Logotype -->
         <div class="header-logo" part="header-logo">
-          <img src="logo.svg" alt="Logo" part="logo-img">ORCA STUDIO
+          <img src="logo.svg" alt="Logo" part="logo-img">Hight Stake Gaming
         </div>
 
         <!-- Quick Import Action Buttons (Beneath Logotype) -->

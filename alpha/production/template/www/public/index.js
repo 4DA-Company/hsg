@@ -2,8 +2,8 @@ import { Dashboard } from './component/dashboard.js';
 import { Canvas } from './component/canvas.js';
 import {Lobby } from './component/lobby.js'
 
-customElements.define('hsv-dashboard', Dashboard);
-customElements.define('hsv-lobby', Lobby);
+customElements.define('main-dashboard', Dashboard);
+customElements.define('main-lobby', Lobby);
 customElements.define('hsv-canvas', Canvas);
 
 import { Proxy } from './backfront.js';

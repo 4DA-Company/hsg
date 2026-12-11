@@ -69,23 +69,34 @@ class SecureProxy extends RemoteProxy{
   }
 }
 
+class CustomBackend extends Backend{
+  /**Customize mockups */
+}
+
 class LocalProxy extends Proxy {
-  constructor() {
-    super();
+  initialize() {
+    super.initialize();
+    this.backend = new CustomBackend();
+    this.backend.on = (msg) => {
+      if (msg.id === 'exit') {
+        this.dashboard.hide();
+        this.presentLobby();
+      } else
+        this.update(msg);
+    };
+
+    this.backend.request({ action: 'init', payload: {} });
+
+    this.presentLobby();
+
   }
-
-  initialize(){
-    super.initialize()
-
-    this.backend = new Backend()    
-
-    this.backend.on = msg => this.update(msg)
-
-    this.backend.on({id: 'init', data: {}})
-  }
-
   send(msg) { this.backend.request(msg); }
-}   
+
+  presentLobby() {
+    const lobby = document.getElementById('lobby')
+    lobby.on = msg => this.dashboard.show()
+  }
+}
 
 
 //Mockup purpose
