@@ -11,7 +11,7 @@ export class Canvas extends Component {
 
   render() {
     this.shadowRoot.innerHTML = `
-    <h1>HSG Arena</h1>
+    <div>HSG Arena</div>
     `;
     this.listen();
   }

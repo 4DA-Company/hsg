@@ -15,7 +15,7 @@ export class Dashboard extends Component {
 
   render() {
     this.shadowRoot.innerHTML = `
-      <hsg-canvas part="canvas" exportparts="target of css"></hsg-canvas>
+      <hsg-canvas part="canvas" exportparts=""></hsg-canvas>
     `;
     this.listen();
   }

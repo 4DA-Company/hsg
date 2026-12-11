@@ -40,8 +40,7 @@ html, body {
 
 
 /* Custom Element Hosts must not stay display: inline */
-main-dashboard,
-hsv-canvas{
+main-dashboard{
   display: block;
   box-sizing: border-box;
 }
@@ -54,7 +53,8 @@ main-dashboard::part(canvas) {
   width: 100vw;
   height: 100vh;
   background: var(--green);
-  color: var(--text);
+  color: black;
+  font-size: 3em;
 }
 
 /* Styling for main-lobby — Top-Center Card */

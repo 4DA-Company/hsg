@@ -4,7 +4,7 @@ import {Lobby } from './component/lobby.js'
 
 customElements.define('main-dashboard', Dashboard);
 customElements.define('main-lobby', Lobby);
-customElements.define('hsv-canvas', Canvas);
+customElements.define('hsg-canvas', Canvas);
 
 import { Proxy } from './backfront.js';
 new class extends Proxy {
