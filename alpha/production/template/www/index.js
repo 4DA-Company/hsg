@@ -33,7 +33,12 @@ class Console extends require('./system') {
     handleClientRequest(id, data) {
         console.log(id, data)
         switch (id) {
-            /**the rest of the protocol between console and peers */
+            /**the rest of the protocol between console and arena
+             * Everything is broascasted from the arena via camera SPs
+             * So the data arrives here only via cameras to then be forwarded to the web UI
+             * The user subscribe/unsubscribe to cameras to view the match
+             * A user can subscribe to more than one camera.
+             */
         }
     }
 

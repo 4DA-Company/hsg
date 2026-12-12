@@ -1,0 +1,54 @@
+<svg viewBox="0 0 100 100" part="logo-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="orca-grad" x1="12" y1="15" x2="88" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7ef9f0" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <radialGradient id="orca-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7ef9f0" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#080c14" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle Quantum / Sonar Field Backdrop -->
+  <circle cx="50" cy="50" r="44" fill="url(#orca-glow)" stroke="#1e293b" stroke-width="1.5" />
+
+  <!-- Echolocation Sonar Arcs (Top-Right) -->
+  <path d="M 67 22 A 16 16 0 0 1 80 35" stroke="#7ef9f0" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+  <path d="M 71 14 A 24 24 0 0 1 88 31" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
+
+  <!-- Dynamic Breaching Orca Body & Dorsal Fin -->
+  <path
+    d="M 18 68
+       C 18 42, 34 26, 54 25
+       L 59 11
+       L 64 26
+       C 76 30, 84 40, 85 50
+       C 74 52, 65 50, 58 46
+       C 53 56, 44 64, 30 68
+       L 22 79
+       L 26 67
+       Z"
+    fill="#0b1120"
+    stroke="url(#orca-grad)"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Iconic Orca White/Cyan Eye Patch -->
+  <ellipse cx="70" cy="39" rx="5.5" ry="2.6" transform="rotate(-18 70 39)" fill="#7ef9f0" />
+
+  <!-- Underbelly / Rostrum Accent Curve -->
+  <path d="M 42 63 C 54 61, 66 56, 77 50" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+
+  <!-- High-IQ Neural Cortex Graph Inside the Orca -->
+  <line x1="36" y1="53" x2="45" y2="41" stroke="#7ef9f0" stroke-width="1.6" opacity="0.85" />
+  <line x1="45" y1="41" x2="57" y2="37" stroke="#7ef9f0" stroke-width="1.6" opacity="0.85" />
+  <line x1="45" y1="41" x2="52" y2="49" stroke="#38bdf8" stroke-width="1.6" opacity="0.85" />
+  <line x1="36" y1="53" x2="52" y2="49" stroke="#38bdf8" stroke-width="1.6" opacity="0.85" />
+
+  <circle cx="36" cy="53" r="2.6" fill="#080c14" stroke="#7ef9f0" stroke-width="1.8" />
+  <circle cx="45" cy="41" r="2.8" fill="#7ef9f0" />
+  <circle cx="57" cy="37" r="2.4" fill="#080c14" stroke="#7ef9f0" stroke-width="1.8" />
+  <circle cx="52" cy="49" r="2.4" fill="#080c14" stroke="#38bdf8" stroke-width="1.8" />
+</svg>

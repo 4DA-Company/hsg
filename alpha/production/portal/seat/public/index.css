@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #080c14;
+  --panel: #0b1120;
+  --card: #111827;
+  --border: #1e293b;
+  --cyan: #7ef9f0;
+  --sky: #38bdf8;
+  --green: #00ff66;
+  --amber: #f59e0b;
+  --rose: #fb7185;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  user-select: none;
+}
+
+#dashboard {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+#lobby {
+  _display: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Replace the dashboard/canvas rules in public/index.css with these: */
+main-dashboard {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+main-dashboard::part(chassis) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 14px 18px;
+  gap: 12px;
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+main-dashboard::part(controls) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+
+main-dashboard::part(controls-group) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+main-dashboard::part(tally-dot) {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+main-dashboard::part(brand) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+}
+
+main-dashboard::part(btn-control) {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+main-dashboard::part(btn-control):hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+main-dashboard::part(btn-control):disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+main-dashboard::part(btn-active) {
+  background: rgba(126, 249, 240, 0.16);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+main-dashboard::part(btn-exit) {
+  background: rgba(251, 113, 133, 0.14);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  color: var(--rose);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Display Bezel & Screen Container */
+main-dashboard::part(bezel) {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: #05080f;
+}
+
+main-dashboard::part(canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+main-dashboard::part(screen) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+main-dashboard::part(camera-slot) {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main-dashboard::part(svg-mount) {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main-dashboard::part(svg-mount) svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* =========================================================================
+   EXPERIENCE 2: 1960s BLACK & WHITE CRT TELEVISION
+   ========================================================================= */
+main-dashboard::part(chassis)[data-experience="crt-bw"] {
+  background: #14110f;
+}
+
+main-dashboard::part(chassis)[data-experience="crt-bw"]::part(bezel) {
+  border: 18px solid #2b231d;
+  border-radius: 38px;
+  box-shadow:
+    inset 0 0 65px rgba(0, 0, 0, 0.92),
+    0 14px 40px rgba(0, 0, 0, 0.85);
+}
+
+main-dashboard::part(chassis)[data-experience="crt-bw"]::part(canvas) {
+  filter: grayscale(100%) contrast(138%) brightness(92%);
+}
+
+main-dashboard::part(screen-overlay) {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+main-dashboard::part(chassis)[data-experience="crt-bw"]::part(screen-overlay) {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      rgba(0, 0, 0, 0.28) 2px,
+      rgba(0, 0, 0, 0.28) 4px
+    ),
+    radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+/* Canvas Layout */
+main-dashboard::part(canvas) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: var(--green);
+  color: black;
+  font-size: 3em;
+}
+
+/* Styling for main-lobby — Top-Center Card */
+main-lobby {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: min(440px, calc(100vw - 32px));
+  min-width: 300px;
+  max-width: 480px;
+  height: auto;
+  max-height: calc(100vh - 64px);
+  margin: 40px auto 0;
+  background: var(--panel);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  box-sizing: border-box;
+  user-select: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(126, 249, 240, 0.08);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  z-index: 10;
+}
+main-lobby::part(container) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px;
+  gap: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at top right, rgba(126, 249, 240, 0.06), transparent 55%),
+    var(--panel);
+}
+
+main-lobby::part(header-logo) {
+  display: flex;
+  align-items: center;
+  background: #070b14;
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  border-radius: 10px;
+  color: #ffffff;
+  text-transform: uppercase;
+  gap: 12px;
+  box-shadow: inset 0 1px 0 rgba(126, 249, 240, 0.12);
+}
+
+main-lobby::part(logo-img) {
+  height: 2.6em;
+  width: 2.6em;
+}
+
+main-lobby::part(quick-actions) {
+  display: flex;
+  gap: 8px;
+}
+
+main-lobby::part(btn-action) {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+main-lobby::part(btn-action):hover {
+  background: rgba(126, 249, 240, 0.1);
+  color: var(--cyan);
+  border-color: rgba(126, 249, 240, 0.45);
+}
+
+main-lobby::part(btn-action):active {
+  transform: scale(0.98);
+}
+
+main-lobby::part(btn-action-svg) {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+main-lobby::part(form-card) {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+main-lobby::part(field-group) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+main-lobby::part(label) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+main-lobby::part(input),
+main-lobby::part(select) {
+  width: 100%;
+  padding: 9px 11px;
+  box-sizing: border-box;
+  background: #070b14;
+  border: 1px solid #334155;
+  color: var(--cyan);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+main-lobby::part(input):focus,
+main-lobby::part(select):focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(126, 249, 240, 0.18);
+}
+
+main-lobby::part(select) {
+  cursor: pointer;
+}
+
+main-lobby::part(btn-submit) {
+  background: rgba(126, 249, 240, 0.16);
+  border: 1px solid rgba(126, 249, 240, 0.5);
+  color: var(--cyan);
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+main-lobby::part(btn-submit):hover {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #080c14;
+  box-shadow: 0 0 18px rgba(126, 249, 240, 0.35);
+}
+
+main-lobby::part(message-box) {
+  display: none;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  word-break: break-word;
+  margin-top: 4px;
+  transition: all 0.15s ease;
+}
+
+main-lobby::part(message-box-show) {
+  display: block;
+}
+
+main-lobby::part(message-box-info) {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--sky);
+}
+
+main-lobby::part(message-box-error) {
+  background: rgba(251, 113, 133, 0.14);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  color: var(--rose);
+}
+
+main-lobby::part(message-box-success) {
+  background: rgba(0, 255, 102, 0.12);
+  border: 1px solid rgba(0, 255, 102, 0.45);
+  color: var(--green);
+}
