@@ -52,21 +52,6 @@ export class Canvas extends Component {
       }
     }
 
-    const targetLayer = svg.getElementById('layer-target');
-    if (targetLayer) {
-      if (state.targetZone) {
-        const tPt = zoneCenter(state.targetZone.col, state.targetZone.row);
-        targetLayer.innerHTML = `
-          <g transform="translate(${tPt.x}, ${tPt.y})">
-            <circle r="26" fill="none" stroke="#00ff66" stroke-width="2" stroke-dasharray="5 4" />
-            <circle r="4" fill="#00ff66" />
-          </g>
-        `;
-      } else {
-        targetLayer.innerHTML = '';
-      }
-    }
-
     const playersLayer = svg.getElementById('layer-players');
     if (playersLayer) {
       const renderSide = (list = [], label, color) =>
@@ -99,6 +84,6 @@ export class Canvas extends Component {
   }
 
   listen() {
- 
+    // Passive spectator screen: no field clicks
   }
 }

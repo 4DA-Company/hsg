@@ -3,7 +3,7 @@ import { Component } from './base.js';
 export class Dashboard extends Component {
   initialize() {
     this.experience = 'flat'; // 'flat' | 'crt-bw'
-    this.camState = { feeds: [], cameras: [], playerMeta: null, bannerSvg: '' };
+    this.camState = { feeds: [], cameras: [], bannerSvg: '' };
     this.latestTick = null;
   }
 
@@ -21,10 +21,6 @@ export class Dashboard extends Component {
       if (payload.data?.bannerSvg) {
         const bannerEl = this.get('banner-mount');
         if (bannerEl) bannerEl.innerHTML = payload.data.bannerSvg;
-      }
-      if (payload.data?.targetLabel) {
-        const targetEl = this.get('target-readout');
-        if (targetEl) targetEl.textContent = payload.data.targetLabel;
       }
       this._routeTick(payload.data);
     }
@@ -55,14 +51,13 @@ export class Dashboard extends Component {
   render() {
     const feeds = this.camState.feeds || [];
     const cameras = this.camState.cameras || [];
-    const meta = this.camState.playerMeta;
     const isCrt = this.experience === 'crt-bw';
     const bannerSvg = this.latestTick?.data?.bannerSvg || this.camState.bannerSvg || '';
-    const targetLabel = this.latestTick?.data?.targetLabel || 'CLICK ANY ZONE';
 
     const cameraListHtml = cameras
       .map((cam) => `
         <button
+          type="button"
           part="cam-item ${cam.active ? 'cam-item-active' : ''}"
           data-select-cam="${cam.cameraId}">
           <span part="cam-channel">${cam.channelName}</span>
@@ -92,37 +87,21 @@ export class Dashboard extends Component {
           <aside part="left-rail">
             <div part="rail-section">
               <div part="rail-label">DISPLAY TUBE</div>
-              <button id="btn-exp-flat" part="rail-btn ${!isCrt ? 'rail-btn-active' : ''}">
+              <button type="button" id="btn-exp-flat" part="rail-btn ${!isCrt ? 'rail-btn-active' : ''}">
                 FLAT OLED
               </button>
-              <button id="btn-exp-bw" part="rail-btn ${isCrt ? 'rail-btn-active' : ''}">
+              <button type="button" id="btn-exp-bw" part="rail-btn ${isCrt ? 'rail-btn-active' : ''}">
                 1960s B&amp;W CRT
               </button>
             </div>
 
-            ${cameras.length > 0 ? `
-              <div part="rail-section rail-cameras">
-                <div part="rail-label">CHANNEL CAMERAS</div>
-                <div part="cam-list">${cameraListHtml}</div>
-              </div>
-            ` : ''}
-
-            ${meta ? `
-              <div part="rail-section rail-cameras">
-                <div part="rail-label">PLAYMAKER TELEMETRY</div>
-                <div part="cam-item cam-item-active">
-                  <span part="cam-channel">SIDE: ${meta.side}</span>
-                  <span part="cam-meta">${meta.sport} • ACTIVE ENGINE</span>
-                </div>
-                <div part="cam-item">
-                  <span part="cam-channel">TARGET VECTOR</span>
-                  <span id="target-readout" part="cam-meta">${targetLabel}</span>
-                </div>
-              </div>
-            ` : ''}
+            <div part="rail-section rail-cameras">
+              <div part="rail-label">CHANNEL CAMERAS</div>
+              <div part="cam-list">${cameraListHtml}</div>
+            </div>
 
             <div part="rail-footer">
-              <button id="btn-exit" part="btn-exit">EXIT ARENA</button>
+              <button type="button" id="btn-exit" part="btn-exit">EXIT ARENA</button>
             </div>
           </aside>
 
@@ -155,9 +134,10 @@ export class Dashboard extends Component {
 
     this.listall('button[data-select-cam]').forEach((btn) => {
       btn.onclick = () => {
+        const cameraId = btn.getAttribute('data-select-cam');
         this.on({
           action: 'select_camera',
-          payload: { cameraId: btn.dataset.selectCam }
+          payload: { cameraId }
         });
       };
     });
@@ -166,15 +146,5 @@ export class Dashboard extends Component {
     if (exitBtn) {
       exitBtn.onclick = () => this.on({ action: 'exit', payload: {} });
     }
-
-    (this.camState.feeds || []).forEach((_, idx) => {
-      const canvas = this.get(`canvas-${idx}`);
-      if (!canvas) return;
-      canvas.on = (msg) => {
-        if (msg?.target === 'b') {
-          this.on({ action: msg.action, payload: msg.payload });
-        }
-      };
-    });
   }
 }
