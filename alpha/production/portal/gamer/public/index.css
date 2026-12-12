@@ -38,23 +38,176 @@ html, body {
   height: 100vh;
 }
 
-
-/* Custom Element Hosts must not stay display: inline */
-main-dashboard{
+/* Dashboard Layout & Experience Skins */
+main-dashboard {
   display: block;
+  width: 100vw;
+  height: 100vh;
   box-sizing: border-box;
 }
 
-/* Dashboard Layout */
+main-dashboard::part(chassis) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 14px 18px;
+  gap: 12px;
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+main-dashboard::part(controls) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+
+main-dashboard::part(controls-group) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+main-dashboard::part(tally-dot) {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+main-dashboard::part(brand) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+}
+
+main-dashboard::part(btn-control) {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+main-dashboard::part(btn-control):hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+main-dashboard::part(btn-control):disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+main-dashboard::part(btn-active) {
+  background: rgba(126, 249, 240, 0.16);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+main-dashboard::part(btn-exit) {
+  background: rgba(251, 113, 133, 0.14);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  color: var(--rose);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+main-dashboard::part(bezel) {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: #05080f;
+  transition: all 0.25s ease;
+}
+
 main-dashboard::part(canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+main-dashboard::part(screen) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+main-dashboard::part(camera-slot) {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100vw;
-  height: 100vh;
-  background: var(--green);
-  color: black;
-  font-size: 3em;
+}
+
+main-dashboard::part(svg-mount) {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main-dashboard::part(svg-mount) svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+main-dashboard::part(screen-overlay) {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+/* 1960s Black & White CRT Experience */
+main-dashboard::part(bezel-crt) {
+  border: 18px solid #2b231d;
+  border-radius: 42px;
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.95), 0 14px 40px rgba(0, 0, 0, 0.85);
+}
+
+main-dashboard::part(canvas-crt) {
+  filter: grayscale(100%) contrast(140%) brightness(92%);
+}
+
+main-dashboard::part(overlay-crt) {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      rgba(0, 0, 0, 0.3) 2px,
+      rgba(0, 0, 0, 0.3) 4px
+    ),
+    radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.8) 100%);
 }
 
 /* Styling for main-lobby — Top-Center Card */
