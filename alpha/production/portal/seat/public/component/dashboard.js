@@ -11,7 +11,6 @@ export class Dashboard extends Component {
       this.camState = payload.data;
     }
 
-    // Re-render dashboard chrome if camera count changed, then forward stream to canvas
     this.render();
     ['canvas'].forEach((id) => {
       this.get(id)?.update(payload);
@@ -23,9 +22,10 @@ export class Dashboard extends Component {
     const canAdd = Boolean(this.camState.canAddMore);
     const canRemove = feeds.length > 1;
     const lastCamId = feeds.length ? feeds[feeds.length - 1].cameraId : '';
+    const isCrt = this.experience === 'crt-bw';
 
     this.shadowRoot.innerHTML = `
-      <div part="chassis" data-experience="${this.experience}">
+      <div part="chassis">
         <header part="controls">
           <div part="controls-group">
             <span part="tally-dot"></span>
@@ -33,10 +33,10 @@ export class Dashboard extends Component {
           </div>
 
           <div part="controls-group">
-            <button id="btn-exp-flat" part="btn-control ${this.experience === 'flat' ? 'btn-active' : ''}">
+            <button id="btn-exp-flat" part="btn-control ${!isCrt ? 'btn-active' : ''}">
               FLAT OLED
             </button>
-            <button id="btn-exp-bw" part="btn-control ${this.experience === 'crt-bw' ? 'btn-active' : ''}">
+            <button id="btn-exp-bw" part="btn-control ${isCrt ? 'btn-active' : ''}">
               1960s B&W TV
             </button>
           </div>
@@ -54,9 +54,9 @@ export class Dashboard extends Component {
           </div>
         </header>
 
-        <div part="bezel">
-          <hsg-canvas id="canvas" part="canvas" exportparts="screen, camera-slot, svg-mount"></hsg-canvas>
-          <div part="screen-overlay"></div>
+        <div part="bezel ${isCrt ? 'bezel-crt' : ''}">
+          <hsg-canvas id="canvas" part="canvas ${isCrt ? 'canvas-crt' : ''}" exportparts="screen, camera-slot, svg-mount"></hsg-canvas>
+          <div part="screen-overlay ${isCrt ? 'overlay-crt' : ''}"></div>
         </div>
       </div>
     `;

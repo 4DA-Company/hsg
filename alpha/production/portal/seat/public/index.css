@@ -38,7 +38,7 @@ html, body {
   height: 100vh;
 }
 
-/* Replace the dashboard/canvas rules in public/index.css with these: */
+/* Dashboard Layout & Experience Skins */
 main-dashboard {
   display: block;
   width: 100vw;
@@ -130,7 +130,6 @@ main-dashboard::part(btn-exit) {
   cursor: pointer;
 }
 
-/* Display Bezel & Screen Container */
 main-dashboard::part(bezel) {
   position: relative;
   flex: 1;
@@ -139,6 +138,7 @@ main-dashboard::part(bezel) {
   overflow: hidden;
   border: 2px solid var(--border);
   background: #05080f;
+  transition: all 0.25s ease;
 }
 
 main-dashboard::part(canvas) {
@@ -181,53 +181,33 @@ main-dashboard::part(svg-mount) svg {
   object-fit: contain;
 }
 
-/* =========================================================================
-   EXPERIENCE 2: 1960s BLACK & WHITE CRT TELEVISION
-   ========================================================================= */
-main-dashboard::part(chassis)[data-experience="crt-bw"] {
-  background: #14110f;
-}
-
-main-dashboard::part(chassis)[data-experience="crt-bw"]::part(bezel) {
-  border: 18px solid #2b231d;
-  border-radius: 38px;
-  box-shadow:
-    inset 0 0 65px rgba(0, 0, 0, 0.92),
-    0 14px 40px rgba(0, 0, 0, 0.85);
-}
-
-main-dashboard::part(chassis)[data-experience="crt-bw"]::part(canvas) {
-  filter: grayscale(100%) contrast(138%) brightness(92%);
-}
-
 main-dashboard::part(screen-overlay) {
   pointer-events: none;
   position: absolute;
   inset: 0;
 }
 
-main-dashboard::part(chassis)[data-experience="crt-bw"]::part(screen-overlay) {
+/* 1960s Black & White CRT Experience */
+main-dashboard::part(bezel-crt) {
+  border: 18px solid #2b231d;
+  border-radius: 42px;
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.95), 0 14px 40px rgba(0, 0, 0, 0.85);
+}
+
+main-dashboard::part(canvas-crt) {
+  filter: grayscale(100%) contrast(140%) brightness(92%);
+}
+
+main-dashboard::part(overlay-crt) {
   background:
     repeating-linear-gradient(
       to bottom,
       rgba(255, 255, 255, 0.04) 0px,
       rgba(255, 255, 255, 0.04) 1px,
-      rgba(0, 0, 0, 0.28) 2px,
-      rgba(0, 0, 0, 0.28) 4px
+      rgba(0, 0, 0, 0.3) 2px,
+      rgba(0, 0, 0, 0.3) 4px
     ),
-    radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.78) 100%);
-}
-
-/* Canvas Layout */
-main-dashboard::part(canvas) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100vw;
-  height: 100vh;
-  background: var(--green);
-  color: black;
-  font-size: 3em;
+    radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.8) 100%);
 }
 
 /* Styling for main-lobby — Top-Center Card */
