@@ -325,10 +325,10 @@ class Console extends require('./system') {
     }
 
 
-    handleClientRequest(id, data) {
-        console.log(id, data)
-        this.backend.request({id, data})
-        switch (id) {
+    handleClientRequest(action, payload) {
+        console.log(action, payload)
+        this.backend.request({action, payload})
+        switch (action) {
             /**the rest of the protocol between console and arena
              * Everything is broascasted from the arena via camera SPs
              * So the data arrives here only via cameras to then be forwarded to the web UI
