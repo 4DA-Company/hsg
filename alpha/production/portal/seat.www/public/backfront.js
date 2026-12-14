@@ -370,4 +370,8 @@ class LocalProxy extends Proxy {
   }
 }
 
-export { LocalProxy as Proxy };
+//Mockup
+//export { LocalProxy as Proxy };
+
+//Real deal
+export { RemoteProxy as Proxy }

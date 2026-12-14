@@ -378,9 +378,7 @@ class LocalProxy extends Proxy {
 
 
 //Mockup purpose
-export {  LocalProxy as Proxy };
+//export {  LocalProxy as Proxy };
 
-/*
-When the actual backend is needed
+//Real deal
 export {  RemoteProxy as Proxy };
-*/
