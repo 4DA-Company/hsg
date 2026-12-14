@@ -297,7 +297,7 @@ class Console extends require('./system') {
 
         this.connect(this.host)
 
-        this.backend = new new CustomBackend()
+        this.backend = new CustomBackend()
         this.backend.on(({id, data}) => {
             console.log('backend', id, data)
         })

@@ -363,6 +363,7 @@ const portal = new class extends require('./portal').NonSecure {
     }
 
     handleAccess(data, context, ws) {
+        console.log('handle access', data)
         context.config = {
             access: {
                 host: data.domain,
