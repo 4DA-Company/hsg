@@ -297,6 +297,8 @@ class Console extends require('./system') {
 
         this.backend = new CustomBackend()
         this.backend.on(({id, data}) => console.log(id, data))
+        portal.send('access', {granted: true, message: {id: 'init', data: {}}}, this.client.context, this.client.ws)
+    
     }
 
     onGranted(data){
