@@ -1,3 +1,7 @@
+document.state =  {
+  
+}
+
 class Backend {
   request(msg) {}
   on(msg) {}

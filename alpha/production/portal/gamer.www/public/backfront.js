@@ -1,3 +1,7 @@
+document.state = {
+  
+}
+
 class Backend{
   /*Backend mockup code here
   request: handle request
@@ -51,6 +55,7 @@ class SecureProxy extends RemoteProxy{
 
   update(msg){
     const {id, data} = msg
+    console.log('backfront', id, data)
     if (id == 'access'){
       if (data.granted){
         document.state.context = data
