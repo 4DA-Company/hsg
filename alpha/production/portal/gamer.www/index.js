@@ -320,7 +320,7 @@ class Console extends require('./system') {
     console.log('granted', data)
     const { context, ws } = this.client;
     portal.send('access', { granted: true, message: data }, context, ws);
-    this.request(this.address, config.peers.football, 'subscribe', { role: 'gamer', name: 'Max Gamer'})
+    this.request(this.address, config.peers.broadcaster, 'subscribe', { mode: 'player', arenaAddr: config.peers.football})
 
   }
 
@@ -333,7 +333,7 @@ class Console extends require('./system') {
   onEvent(id, packet){
     const data = JSON.parse(packet.transformer.data)
     const { context, ws } = this.client;
-    console.log('event',id, data)
+    console.log('event',id)
     portal.send(id, data, context, ws)
   }
 
