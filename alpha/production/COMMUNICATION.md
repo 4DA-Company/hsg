@@ -1,3 +1,47 @@
+# HSG Distributed Service Point Topology — Architecture & Contributor Invitation
+
+Welcome, builders, systems hackers, and distributed-computing enthusiasts!
+
+**HSG** is a decentralized, multi-agent sports simulation built on **MAYA / TDPnet**, where every participant—whether a match engine, an AI solver running on QNX/QEMU, a live SVG broadcast station, a promotional ticker, or a human playmaker—is an autonomous **Service Point (`SP`)** communicating over the `[NAME].hsg.maya.4da` mesh.
+
+There is no monolithic game server. Everything is decoupled into independent Service Points speaking `request`, `response`, and `notify` over lightweight JSON/WebSocket packet envelopes.
+
+---
+
+## 1. Communication Topology
+
+The diagram below shows how state, tactical moves, playmaker intent, and live SVG feeds flow across the Service Points:
+
+```text
+                    +-------------------+
+                    |      GAMER        |
+                    |  (Player Portal)  |
+                    +---------+---------+
+                              |
+                              | request / notify: suggest_target
+                              v
++---------------+   +-------------------+   state_tick / goal / turnover   +---------------+
+|     TEAM      |-->|       ARENA       |--------------------------------->|   PROMOTER    |
+| (Solver SPs:  |<--|   (Engine + Host) |                                  | (Ads/Tickers) |
+|  C++/QNX, JS) |   +---------+---------+                                  +---------------+
++---------------+             |
+   request: solve /           | event: state_tick, goal, turnover
+   response: moves            v
+                    +-------------------+
+                    |    BROADCASTER    |
+                    | (SVG Compositor)  |
+                    +----+---------+----+
+                         |         |
+         event: svg_frame|         |event: svg_frame
+         (minimal view)  |         |(full broadcast + tails)
+                         v         v
+                +----------+     +-------------+
+                |  GAMER   |     |  SPECTATOR  |
+                | (Portal) |     |  (Portal)   |
+                +----------+     +-------------+
+
+
+##More details - It might change
 graph TD
     %% Human & External Actors
     Playmaker["Human Playmaker<br/>(Tactical Input)"]
