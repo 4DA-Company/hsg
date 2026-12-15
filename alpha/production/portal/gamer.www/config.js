@@ -1,5 +1,5 @@
 module.exports = {
-    port: 6699,
+    port: 6698,
     home: 'public',
 
     system: {
