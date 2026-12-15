@@ -13,13 +13,20 @@ class Console extends require('./system') {
         console.log('granted', data)
         const {context, ws} = this.client
 
-        portal.send('access', {granted: true, message: {id: 'init', data: {}}}, context, ws)
+        console.log( config)
+
+        portal.send('access', {granted: true, message: {id: 'init', data: {}}}, context,ws)
+        this.request(this.address, config.peers.football, 'subscribe', { role: 'gamer', name : 'Max Gamer'} )
     }
 
     onDenied(data){
             console.log('denied', data)
             const {context, ws} = this.client
             portal.send('access', {granted: false, message: this.credential }, context, ws)
+    }
+
+    onEvent(id, packet){
+        console.log('event', id)
     }
 
     onResponse(id, packet){
@@ -47,7 +54,7 @@ class Console extends require('./system') {
     }
 }
 
-const portal = new class extends require('./portal').NonSecure {
+let portal = new class extends require('./portal').NonSecure {
     constructor() {
         super(config.port, config.home);
         this.start(() => console.log('on', config.port))

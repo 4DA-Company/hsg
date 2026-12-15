@@ -320,12 +320,21 @@ class Console extends require('./system') {
     console.log('granted', data)
     const { context, ws } = this.client;
     portal.send('access', { granted: true, message: data }, context, ws);
+    this.request(this.address, config.peers.football, 'subscribe', { role: 'gamer', name: 'Max Gamer'})
+
   }
 
   onDenied(data) {
     console.log('denied', data)
     const { context, ws } = this.client;
     portal.send('access', { granted: false, message: this.credential }, context, ws);
+  }
+
+  onEvent(id, packet){
+    const data = JSON.parse(packet.transformer.data)
+    const { context, ws } = this.client;
+    console.log('event',id, data)
+    portal.send(id, data, context, ws)
   }
 
   onResponse(id, packet) {

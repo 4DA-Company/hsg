@@ -12,5 +12,6 @@ module.exports = {
         }
     },
     peers: {
+        football : 'arena.footy.hsg.maya.4da'
     }
 }
