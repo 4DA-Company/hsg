@@ -4,7 +4,7 @@ module.exports = {
     credential: {
       accesskey: 'ARNFBL',
       password: '0000000',
-      address: 'arena.football.hsg.maya.4da',
+      address: 'arena.footy.hsg.maya.4da',
       context: {}
     },
     peers: {
