@@ -25,6 +25,7 @@ class NonSecure{
             this.onConnection(context,   ws);
 
             ws.on('message', msg => {
+                                console.log(msg)
                 let {action, payload} = JSON.parse(msg);
                 this.onAction(action, payload, context, ws)
             })
