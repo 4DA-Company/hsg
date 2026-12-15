@@ -15,6 +15,8 @@ class Proxy {
   initialize() {
     this.dashboard = document.getElementById('dashboard');
     this.dashboard.on = (msg) => this.onrequest(msg);
+
+    this.welcomeback = document.getElementById('welcomeback');
   }
 
   onmessage(msg) { this.update(JSON.parse(msg.data)); }
@@ -49,6 +51,13 @@ class SecureProxy extends RemoteProxy {
 
   update(msg) {
     const { id, data } = msg;
+    console.log(id, data)
+    if (id == 'exit'){
+      this.dashboard.hide()
+      this.welcomeback.show()
+      return
+    }
+
     if (id === 'access') {
       if (data.granted) {
         document.state = { context: data };
@@ -60,6 +69,7 @@ class SecureProxy extends RemoteProxy {
         this.lobby.message = data.message;
       }
     }
+    
     super.update(msg);
   }
 }
