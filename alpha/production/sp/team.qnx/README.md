@@ -1,4 +1,5 @@
 # You will need credentials to access MAYA network
+# Observe that this SP can be run on any device supporting the necessary libraries
 
 # HSG Solver Service Point (`solver_sp`) — QNX Neutrino / QEMU Build, Deployment & Architecture Guide
 
