@@ -4,7 +4,7 @@ module.exports = {
     credential: {
       accesskey: 'BRCBLS',
       password: '0000000',
-      address: 'broadcaster.blueskyies.hsg.maya.4da',
+      address: 'broadcaster.blueskies.hsg.maya.4da',
       context: {}
     },
     // Multiple Arena SPs this Broadcaster can subscribe to and cover

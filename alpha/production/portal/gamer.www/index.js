@@ -313,26 +313,17 @@ class Console extends require('./system') {
     super(config.access, false);
     this.client = config.client;
 
-    this.backend = new CustomBackend();
-    // 1. Forward every CustomBackend event directly to the browser WebSocket
-    this.backend.on = ({ id, data }) => {
-      portal.send(id, data, this.client.context, this.client.ws);
-    };
-
-    // 2. Grant access and immediately mount the initial camera & start ticks
-    portal.send('access', { granted: true, message: 'Connected to HSG Arena' }, this.client.context, this.client.ws);
-
-    console.log('send init')
-    this.backend.request({ action: 'init', payload: {} });
+    this.connect(this.host)
   }
 
   onGranted(data) {
+    console.log('granted', data)
     const { context, ws } = this.client;
     portal.send('access', { granted: true, message: data }, context, ws);
-    this.backend.request({ action: 'init', payload: {} });
   }
 
   onDenied(data) {
+    console.log('denied', data)
     const { context, ws } = this.client;
     portal.send('access', { granted: false, message: this.credential }, context, ws);
   }
@@ -343,7 +334,15 @@ class Console extends require('./system') {
   }
 
   handleClientRequest(action, payload) {
-    this.backend.request({ action, payload });
+        console.log(action, payload)
+        switch (action) {
+            /**the rest of the protocol between console and arena
+             * Everything is broascasted from the arena via camera SPs
+             * So the data arrives here only via cameras to then be forwarded to the web UI
+             * The user subscribe/unsubscribe to cameras to view the match
+             * A user can subscribe to more than one camera.
+             */
+        }
   }
 
   handleExit(data) {
@@ -360,6 +359,7 @@ const portal = new class extends require('./portal').NonSecure {
 
   onConnection(context, ws) {
     this.send('init', {}, context, ws);
+    this.handleAccess(config.system.access, context, ws)
   }
 
   onClose(context, ws) {
@@ -380,7 +380,7 @@ const portal = new class extends require('./portal').NonSecure {
       access: {
         host: data.domain,
         credential: {
-          accesskey: data.accessKey,
+          accesskey: data.accessKey || data.accesskey,
           address: data.address,
           password: data.password,
           context: {}

@@ -293,12 +293,7 @@ class Console extends require('./system') {
 
         this.client = config.client
 
-        //this.connect(this.host)
-
-        this.backend = new CustomBackend()
-        this.backend.on(({id, data}) => console.log(id, data))
-        portal.send('access', {granted: true, message: {id: 'init', data: {}}}, this.client.context, this.client.ws)
-    
+        this.connect(this.host)
     }
 
     onGranted(data){
@@ -324,7 +319,6 @@ class Console extends require('./system') {
 
     handleClientRequest(action, payload) {
         console.log(action, payload)
-        this.backend.request({action, payload})
         switch (action) {
             /**the rest of the protocol between console and arena
              * Everything is broascasted from the arena via camera SPs
@@ -348,6 +342,7 @@ const portal = new class extends require('./portal').NonSecure {
 
     onConnection(context, ws) {
         this.send('init', {}, context, ws)
+        this.handleAccess(config.system.access,context, ws)
     }
 
     onClose(context, ws){
@@ -368,7 +363,7 @@ const portal = new class extends require('./portal').NonSecure {
             access: {
                 host: data.domain,
                 credential: {
-                    accesskey: data.accessKey,
+                    accesskey: data.accessKey || data.accesskey,
                     address: data.address,
                     password: data.password,
                     context: {}
