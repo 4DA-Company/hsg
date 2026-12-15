@@ -346,7 +346,6 @@ class Console extends require('./system') {
   }
 
   handleExit(data) {
-    this.backend.request({ action: 'exit', payload: data });
     this.signoff(this.credential);
   }
 }
@@ -367,7 +366,6 @@ const portal = new class extends require('./portal').NonSecure {
   }
 
   onAction(id, data, context, ws) {
-    console.log(id, data)
     switch (id) {
       case 'access': this.handleAccess(data, context, ws); break;
       case 'exit': this.handleExit(data, context, ws); break;

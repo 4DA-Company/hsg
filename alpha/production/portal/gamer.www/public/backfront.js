@@ -1,4 +1,6 @@
-document.state = {};
+document.state =  {
+  
+}
 
 class Backend {
   request(msg) {}
@@ -27,10 +29,7 @@ class RemoteProxy extends Proxy {
     super();
   }
 
-  get host() {
-    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    return `${proto}//${location.host}`;
-  }
+  get host() { return ''; }
 
   initialize() {
     super.initialize();
@@ -38,13 +37,7 @@ class RemoteProxy extends Proxy {
     this.socket.onmessage = (msg) => this.onmessage(msg);
   }
 
-  send(msg) {
-    // Normalize { action, payload } -> { id, data } expected by portal.onAction(id, data)
-    const packet = msg.id
-      ? msg
-      : { id: msg.action, data: msg.payload || {} };
-    this.socket.send(JSON.stringify(packet));
-  }
+  send(msg) { this.socket.send(JSON.stringify(msg)); }
 }
 
 class SecureProxy extends RemoteProxy {
@@ -56,10 +49,9 @@ class SecureProxy extends RemoteProxy {
 
   update(msg) {
     const { id, data } = msg;
-    console.log(id, data)
     if (id === 'access') {
       if (data.granted) {
-        document.state.context = data;
+        document.state = { context: data };
         this.lobby.hide();
         this.dashboard.show();
       } else {
@@ -67,17 +59,46 @@ class SecureProxy extends RemoteProxy {
         this.dashboard.hide();
         this.lobby.message = data.message;
       }
-      return;
     }
-
-    if (id === 'exit') {
-      this.dashboard.hide();
-      this.lobby.show();
-      return;
-    }
-
     super.update(msg);
   }
 }
 
-export { SecureProxy as Proxy };
+class CustomBackend extends Backend{
+
+}
+
+class LocalProxy extends Proxy {
+  initialize() {
+    super.initialize();
+    this.backend = new CustomBackend();
+    this.backend.on = (msg) => {
+      if (msg.id === 'exit') {
+        this.dashboard.hide();
+        this.presentLobby();
+      } else {
+        this.update(msg);
+      }
+    };
+
+    this.presentLobby();
+  }
+
+  send(msg) { this.backend.request(msg); }
+
+  presentLobby() {
+    const lobby = document.getElementById('lobby');
+    lobby.show();
+    lobby.on = (msg) => {
+      lobby.hide();
+      this.dashboard.show();
+      this.backend.request({ action: 'enter', payload: msg?.data || {} });
+    };
+  }
+}
+
+//Mockup
+//export { LocalProxy as Proxy };
+
+//Real deal
+export { SecureProxy as Proxy }

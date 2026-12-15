@@ -374,7 +374,6 @@ const portal = new class extends require('./portal').NonSecure {
     }
 
     handleExit(data, context, ws) {
-        console.log('handle exit', data)
         context.console?.handleExit(data);
         this.send('exit', data, context, ws)
     }
