@@ -8,8 +8,8 @@ module.exports = {
       context: {}
     },
     peers: {
-      solverHome: 'solver.home.hsg.maya.4da',
-      solverAway: 'solver.away.hsg.maya.4da'
+      solverHome: 'team.lakers.hsg.maya.4da',
+      solverAway: 'team.bulls.hsg.maya.4da'
     }
   },
   match: {
