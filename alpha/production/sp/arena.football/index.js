@@ -47,15 +47,19 @@ const system = new class extends require('./system') {
         });
         break;
 
-      case 'subscribe': {
+case 'subscribe': {
+        const role = data.role || 'broadcaster';
         const entry = this.hosting.subscribe(from, {
-          role: data.role || 'broadcaster',
+          role,
           name: data.name || from,
           meta: data.meta || {}
         });
 
         const cameraId = data.cameraId || `${this.engine.arenaId}::${from}`;
         const angle = data.angle || data.meta?.angle || 'TOP_DOWN';
+        const initialState = role === 'player'
+          ? this.engine.getSolverState()
+          : this.engine.getBroadcastState();
 
         this.response(packet, id, {
           subscribed: true,
@@ -63,10 +67,12 @@ const system = new class extends require('./system') {
           arenaId: this.engine.arenaId,
           cameraId,
           svg: this.engine.buildStaticSvg(cameraId, angle),
-          state: this.engine.getBroadcastState()
+          state: initialState
         });
 
-        // Notify portals/subscribers that a new show participant joined
+        // Immediately notify the new subscriber via event:state_tick
+        this.notify(this.address, from, 'state_tick', initialState);
+
         this.hosting.broadcast('registry_updated', {
           action: 'subscribed',
           entry,
@@ -74,7 +80,6 @@ const system = new class extends require('./system') {
         });
         break;
       }
-
       case 'unsubscribe': {
         const removed = this.hosting.unsubscribe(from);
         this.response(packet, id, { unsubscribed: removed, address: from });
@@ -155,8 +160,13 @@ const system = new class extends require('./system') {
       // 1. Advance the Engine
       const broadcastState = this.engine.step();
 
-      // 2. Broadcast state_tick to all registered SPs (broadcasters, commentators, promoters, arbiters)
-      this.hosting.broadcast('state_tick', broadcastState);
+    // 2. Broadcast state_tick via notify (players get fog-of-war state without predictive tail)
+      for (const subscriber of this.hosting.list()) {
+        const tickPayload = subscriber.role === 'player'
+          ? this.engine.getSolverState()
+          : broadcastState;
+        this.notify(this.address, subscriber.address, 'state_tick', tickPayload);
+      }      
 
       // 3. Emit dedicated highlight events (e.g. goal / turnover) for commentators & promoters
       if (broadcastState.event) {

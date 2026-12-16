@@ -3,81 +3,98 @@ import { Component } from './base.js';
 export class Dashboard extends Component {
   initialize() {
     this.experience = 'flat'; // 'flat' | 'crt-bw'
-    this.camState = { feeds: [], cameras: [], playerMeta: null, bannerSvg: '' };
-    this.latestTick = null;
+    document.state = document.state || {};
+    document.state.feed = document.state.feed || null;
+    document.state.playerMeta = document.state.playerMeta || null;
+    document.state.arena = document.state.arena || null;
+    document.state.targetZone = document.state.targetZone || null;
+    document.state.bannerSvg = document.state.bannerSvg || '';
   }
 
   update(payload) {
-    if (payload?.id === 'camera_mount') {
-      this.camState = payload.data;
+    if (!payload) return;
+
+    // 1. Official broadcaster camera mounts the static SVG ONCE
+    if (payload.id === 'camera_mount') {
+      const data = payload.data || {};
+      const feed = data.feed || (Array.isArray(data.feeds) ? data.feeds[0] : null);
+
+      document.state.feed = feed;
+      document.state.playerMeta = data.playerMeta || document.state.playerMeta;
+      document.state.bannerSvg = data.bannerSvg || document.state.bannerSvg;
+
+      if (data.state) {
+        document.state.arena = data.state;
+      }
+
       this.render();
-      this._mountFeeds();
-      if (this.latestTick) this._routeTick(this.latestTick.data);
+      this._mountOfficialFeed();
+      if (document.state.arena) {
+        this._applyArenaState(document.state.arena);
+      }
       return;
     }
 
-    if (payload?.id === 'state_tick') {
-      this.latestTick = payload;
-      if (payload.data?.bannerSvg) {
+    // 2. Arena state_tick updates document.state and mutates the mounted SVG in place
+    if (payload.id === 'state_tick') {
+      const tickData = payload.data || {};
+
+      if (tickData.bannerSvg) {
+        document.state.bannerSvg = tickData.bannerSvg;
         const bannerEl = this.get('banner-mount');
-        if (bannerEl) bannerEl.innerHTML = payload.data.bannerSvg;
+        if (bannerEl) bannerEl.innerHTML = tickData.bannerSvg;
       }
-      if (payload.data?.targetLabel) {
-        const targetEl = this.get('target-readout');
-        if (targetEl) targetEl.textContent = payload.data.targetLabel;
+
+      if (tickData.targetZone !== undefined) {
+        document.state.targetZone = tickData.targetZone;
       }
-      this._routeTick(payload.data);
+
+      const targetEl = this.get('target-readout');
+      if (targetEl && (tickData.targetLabel || document.state.targetZone)) {
+        const tz = document.state.targetZone;
+        targetEl.textContent = tickData.targetLabel || `(${tz.col}, ${tz.row})`;
+      }
+
+      const arenaId = document.state.feed?.arenaId;
+      const arenaState = tickData.arenas
+        ? (arenaId ? tickData.arenas[arenaId] : Object.values(tickData.arenas)[0])
+        : tickData;
+
+      if (arenaState && arenaState.ball) {
+        document.state.arena = arenaState;
+        this._applyArenaState(arenaState);
+      }
     }
   }
 
-  _mountFeeds() {
-    const feeds = this.camState.feeds || [];
-    feeds.forEach((feed, idx) => {
-      const canvas = this.get(`canvas-${idx}`);
-      if (canvas) {
-        canvas.update({ id: 'mount', data: feed.svg });
-      }
-    });
+  _mountOfficialFeed() {
+    const feed = document.state.feed;
+    const canvas = this.get('canvas-0');
+    if (canvas && feed?.svg) {
+      canvas.update({ id: 'mount', data: feed.svg });
+    }
   }
 
-  _routeTick(tickData) {
-    const arenas = tickData?.arenas || {};
-    const feeds = this.camState.feeds || [];
-    feeds.forEach((feed, idx) => {
-      const canvas = this.get(`canvas-${idx}`);
-      const arenaState = arenas[feed.arenaId];
-      if (canvas && arenaState) {
-        canvas.update({ id: 'tick', data: arenaState });
-      }
-    });
+  _applyArenaState(arenaState) {
+    const canvas = this.get('canvas-0');
+    if (canvas && arenaState) {
+      canvas.update({
+        id: 'tick',
+        data: {
+          ...arenaState,
+          targetZone: document.state.targetZone || arenaState.targetZone || null
+        }
+      });
+    }
   }
 
   render() {
-    const feeds = this.camState.feeds || [];
-    const cameras = this.camState.cameras || [];
-    const meta = this.camState.playerMeta;
+    const feed = document.state.feed;
+    const meta = document.state.playerMeta || { side: 'HOME', sport: 'FOOTBALL' };
     const isCrt = this.experience === 'crt-bw';
-    const bannerSvg = this.latestTick?.data?.bannerSvg || this.camState.bannerSvg || '';
-    const targetLabel = this.latestTick?.data?.targetLabel || 'CLICK ANY ZONE';
-
-    const cameraListHtml = cameras
-      .map((cam) => `
-        <button
-          part="cam-item ${cam.active ? 'cam-item-active' : ''}"
-          data-select-cam="${cam.cameraId}">
-          <span part="cam-channel">${cam.channelName}</span>
-          <span part="cam-meta">${cam.callSign} • ${cam.sport.toUpperCase()}</span>
-        </button>
-      `)
-      .join('');
-
-    const slotsHtml = feeds
-      .map((feed, idx) => `
-        <div part="camera-slot" data-camera-id="${feed.cameraId}">
-          <hsg-canvas id="canvas-${idx}" part="canvas" exportparts="svg-mount"></hsg-canvas>
-        </div>
-      `)
-      .join('');
+    const bannerSvg = document.state.bannerSvg || '';
+    const tz = document.state.targetZone;
+    const targetLabel = tz ? `(${tz.col}, ${tz.row})` : 'CLICK ANY ZONE';
 
     this.shadowRoot.innerHTML = `
       <div part="shell">
@@ -92,43 +109,44 @@ export class Dashboard extends Component {
           <aside part="left-rail">
             <div part="rail-section">
               <div part="rail-label">DISPLAY TUBE</div>
-              <button id="btn-exp-flat" part="rail-btn ${!isCrt ? 'rail-btn-active' : ''}">
+              <button type="button" id="btn-exp-flat" part="rail-btn ${!isCrt ? 'rail-btn-active' : ''}">
                 FLAT OLED
               </button>
-              <button id="btn-exp-bw" part="rail-btn ${isCrt ? 'rail-btn-active' : ''}">
+              <button type="button" id="btn-exp-bw" part="rail-btn ${isCrt ? 'rail-btn-active' : ''}">
                 1960s B&amp;W CRT
               </button>
             </div>
 
-            ${cameras.length > 0 ? `
-              <div part="rail-section rail-cameras">
-                <div part="rail-label">CHANNEL CAMERAS</div>
-                <div part="cam-list">${cameraListHtml}</div>
+            <div part="rail-section rail-cameras">
+              <div part="rail-label">OFFICIAL FEED</div>
+              <div part="cam-item cam-item-active">
+                <span part="cam-channel">${feed?.channelName || 'OFFICIAL CAM'}</span>
+                <span part="cam-meta">${feed?.callSign || 'LOCKED'} • ${(meta.sport || 'FOOTBALL').toUpperCase()}</span>
               </div>
-            ` : ''}
+            </div>
 
-            ${meta ? `
-              <div part="rail-section rail-cameras">
-                <div part="rail-label">PLAYMAKER TELEMETRY</div>
-                <div part="cam-item cam-item-active">
-                  <span part="cam-channel">SIDE: ${meta.side}</span>
-                  <span part="cam-meta">${meta.sport} • ACTIVE ENGINE</span>
-                </div>
-                <div part="cam-item">
-                  <span part="cam-channel">TARGET VECTOR</span>
-                  <span id="target-readout" part="cam-meta">${targetLabel}</span>
-                </div>
+            <div part="rail-section rail-cameras">
+              <div part="rail-label">PLAYMAKER TELEMETRY</div>
+              <div part="cam-item cam-item-active">
+                <span part="cam-channel">SIDE: ${(meta.side || 'HOME').toUpperCase()}</span>
+                <span part="cam-meta">TEAM LEADER • DIRECT LINK</span>
               </div>
-            ` : ''}
+              <div part="cam-item">
+                <span part="cam-channel">TARGET VECTOR</span>
+                <span id="target-readout" part="cam-meta">${targetLabel}</span>
+              </div>
+            </div>
 
             <div part="rail-footer">
-              <button id="btn-exit" part="btn-exit">EXIT ARENA</button>
+              <button type="button" id="btn-exit" part="btn-exit">EXIT ARENA</button>
             </div>
           </aside>
 
           <main part="bezel ${isCrt ? 'bezel-crt' : ''}">
-            <div part="screen ${isCrt ? 'canvas-crt' : ''}" data-count="${feeds.length}">
-              ${slotsHtml}
+            <div part="screen ${isCrt ? 'canvas-crt' : ''}" data-count="1">
+              <div part="camera-slot" data-camera-id="${feed?.cameraId || 'official'}">
+                <hsg-canvas id="canvas-0" part="canvas" exportparts="svg-mount"></hsg-canvas>
+              </div>
             </div>
             <div part="screen-overlay ${isCrt ? 'overlay-crt' : ''}"></div>
           </main>
@@ -143,8 +161,10 @@ export class Dashboard extends Component {
     const remountWithSkin = (nextExperience) => {
       this.experience = nextExperience;
       this.render();
-      this._mountFeeds();
-      if (this.latestTick) this._routeTick(this.latestTick.data);
+      this._mountOfficialFeed();
+      if (document.state.arena) {
+        this._applyArenaState(document.state.arena);
+      }
     };
 
     const flatBtn = this.get('btn-exp-flat');
@@ -153,28 +173,26 @@ export class Dashboard extends Component {
     const bwBtn = this.get('btn-exp-bw');
     if (bwBtn) bwBtn.onclick = () => remountWithSkin('crt-bw');
 
-    this.listall('button[data-select-cam]').forEach((btn) => {
-      btn.onclick = () => {
-        this.on({
-          action: 'select_camera',
-          payload: { cameraId: btn.dataset.selectCam }
-        });
-      };
-    });
-
     const exitBtn = this.get('btn-exit');
     if (exitBtn) {
       exitBtn.onclick = () => this.on({ action: 'exit', payload: {} });
     }
 
-    (this.camState.feeds || []).forEach((_, idx) => {
-      const canvas = this.get(`canvas-${idx}`);
-      if (!canvas) return;
+    const canvas = this.get('canvas-0');
+    if (canvas) {
       canvas.on = (msg) => {
-        if (msg?.target === 'b') {
-          this.on({ action: msg.action, payload: msg.payload });
+        if (msg?.target === 'b' && msg.action === 'suggest_target') {
+          document.state.targetZone = { col: msg.payload.col, row: msg.payload.row };
+          const targetEl = this.get('target-readout');
+          if (targetEl) {
+            targetEl.textContent = `(${msg.payload.col}, ${msg.payload.row})`;
+          }
+          if (document.state.arena) {
+            this._applyArenaState(document.state.arena);
+          }
+          this.on({ action: 'suggest_target', payload: msg.payload });
         }
       };
-    });
+    }
   }
 }
