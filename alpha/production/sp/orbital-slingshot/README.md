@@ -1,0 +1,3 @@
+**Orbital Slingshot: Asteroid Salvage (Prospectors vs. Pirates)**
+* **Manifold:** $7 \times 5$ gravitational sector grid with drifting asteroid clusters, gravity wells (which bend movement vectors by $+1$ cell per tick), and jump gates.
+* **Dynamics:** Two rival drone fleets race to tow high-value ore cores back to their motherships while using gravity-assist maneuvers and EMP pulses to knock opponents off course.

@@ -1,0 +1,3 @@
+**Metro Gridlock: Autonomous Transit Wars (Rival Mobility Fleets)**
+* **Manifold:** $7 \times 7$ city commuter grid with dynamic rush-hour passenger surges, construction bottlenecks, and charging hubs.
+* **Dynamics:** Rival autonomous robo-taxi fleets compete to pick up high-fare commuter clusters and route around congestion, with Team Leaders setting surge-zone priorities to starve the opposing fleet of fares.
