@@ -1,8 +1,8 @@
 const config = require('./config');
 
 class Backend {
-  request(msg) {}
-  on(msg) {}
+  request(msg) { }
+  on(msg) { }
 }
 
 class CustomBackend extends Backend {
@@ -201,9 +201,9 @@ class CustomBackend extends Backend {
     const cellH = (H - padY * 2) / 3;
 
     const theme = {
-      football:   { bg: '#07140e', cell: 'rgba(16, 185, 129, 0.08)', stroke: '#134e3a', goal: '#f59e0b', ball: '#00ff66' },
-      basketball: { bg: '#18100a', cell: 'rgba(217, 119, 6, 0.10)',  stroke: '#78350f', goal: '#38bdf8', ball: '#fb923c' },
-      hockey:     { bg: '#09131c', cell: 'rgba(186, 230, 253, 0.09)', stroke: '#1e3a5f', goal: '#fb7185', ball: '#e2e8f0' }
+      football: { bg: '#07140e', cell: 'rgba(16, 185, 129, 0.08)', stroke: '#134e3a', goal: '#f59e0b', ball: '#00ff66' },
+      basketball: { bg: '#18100a', cell: 'rgba(217, 119, 6, 0.10)', stroke: '#78350f', goal: '#38bdf8', ball: '#fb923c' },
+      hockey: { bg: '#09131c', cell: 'rgba(186, 230, 253, 0.09)', stroke: '#1e3a5f', goal: '#fb7185', ball: '#e2e8f0' }
     }[arena.sport];
 
     const project = (col, row) => {
@@ -263,16 +263,16 @@ class CustomBackend extends Backend {
     const cameraList = this.role === 'player'
       ? []
       : this.channels.map((ch) => {
-          const bcast = this.broadcasters[ch.broadcasterId];
-          const arena = this.arenas[ch.arenaId];
-          return {
-            cameraId: ch.cameraId,
-            channelName: ch.sillyName,
-            callSign: bcast.callSign,
-            sport: arena.sport,
-            active: ch.cameraId === active.cameraId
-          };
-        });
+        const bcast = this.broadcasters[ch.broadcasterId];
+        const arena = this.arenas[ch.arenaId];
+        return {
+          cameraId: ch.cameraId,
+          channelName: ch.sillyName,
+          callSign: bcast.callSign,
+          sport: arena.sport,
+          active: ch.cameraId === active.cameraId
+        };
+      });
 
     this.on({
       id: 'camera_mount',
@@ -320,7 +320,16 @@ class Console extends require('./system') {
     console.log('granted', data)
     const { context, ws } = this.client;
     portal.send('access', { granted: true, message: data }, context, ws);
-    this.request(this.address, config.peers.broadcaster, 'subscribe', { mode: 'player', arenaAddr: config.peers.football})
+
+    this.request(this.address, config.peers.broadcaster, 'subscribe', { mode: 'player', arenaAddr: config.peers.football })
+
+    this.request(this.address, config.peers.football, 'subscribe', {
+      role: 'player',
+      name: 'Gamer Portal',
+      meta: {
+        side: 'home' // or 'away'
+      }
+    });
 
   }
 
@@ -330,10 +339,10 @@ class Console extends require('./system') {
     portal.send('access', { granted: false, message: this.credential }, context, ws);
   }
 
-  onEvent(id, packet){
+  onEvent(id, packet) {
     const data = JSON.parse(packet.transformer.data)
     const { context, ws } = this.client;
-    console.log('event',id)
+    console.log('event', id)
     portal.send(id, data, context, ws)
   }
 
@@ -343,15 +352,15 @@ class Console extends require('./system') {
   }
 
   handleClientRequest(action, payload) {
-        console.log(action, payload)
-        switch (action) {
-            /**the rest of the protocol between console and arena
-             * Everything is broascasted from the arena via camera SPs
-             * So the data arrives here only via cameras to then be forwarded to the web UI
-             * The user subscribe/unsubscribe to cameras to view the match
-             * A user can subscribe to more than one camera.
-             */
-        }
+    console.log(action, payload)
+    switch (action) {
+      /**the rest of the protocol between console and arena
+       * Everything is broascasted from the arena via camera SPs
+       * So the data arrives here only via cameras to then be forwarded to the web UI
+       * The user subscribe/unsubscribe to cameras to view the match
+       * A user can subscribe to more than one camera.
+       */
+    }
   }
 
   handleExit(data) {

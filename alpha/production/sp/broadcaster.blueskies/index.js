@@ -112,7 +112,9 @@ const system = new class extends require('./system') {
         // Push camera_mount or initial svg_frame via notify so the portal's onEvent handles it
         if (mode === 'player') {
           this._notifyPlayerCameraMount(viewer);
-        } else {
+        } else if (mode === 'spectator'){
+          this._notifySpectatorCameraMount(viewer)}
+          else{
           this._pushSvgToViewersOf(arenaAddr);
         }
         break;
@@ -170,6 +172,34 @@ const system = new class extends require('./system') {
       state: feed?.latestState || null
     });
   }
+
+_notifySpectatorCameraMount(viewer) {
+    const feed = this.studio.feeds.get(viewer.arenaAddr);
+    const arenaId = feed?.arenaId || viewer.arenaAddr;
+    const sport = feed?.sport || 'football';
+    const cameraId = `${viewer.arenaAddr}::${config.station.callSign}`;
+
+    const svg = this.studio.renderFrameSvg(viewer.arenaAddr, { includeTail: true });
+    const channels = this.studio.listChannels().map((ch) => ({
+      ...ch,
+      broadcasterAddr: this.address,
+      active: ch.arenaAddr === viewer.arenaAddr
+    }));
+
+    this.notify(this.address, viewer.address, 'camera_mount', {
+      feed: {
+        arenaAddr: viewer.arenaAddr,
+        arenaId,
+        cameraId,
+        channelName: config.station.networkName,
+        callSign: config.station.callSign,
+        sport,
+        svg
+      },
+      cameras: channels,
+      state: feed?.latestState || null
+    });
+  }  
 
   _pushSvgToViewersOf(arenaAddr) {
     for (const viewer of this.viewers.values()) {
