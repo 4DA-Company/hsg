@@ -316,6 +316,13 @@ class Console extends require('./system') {
     portal.send('access', { granted: false, message: this.credential }, context, ws)
   }
 
+  onEvent(id, packet) {
+    const data = JSON.parse(packet.transformer.data)
+    const { context, ws } = this.client;
+    portal.send(id, data, context, ws)
+  }
+
+
   onResponse(id, packet) {
     const data = JSON.parse(packet.transformer.data)
     console.log(id, data)
