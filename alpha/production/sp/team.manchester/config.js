@@ -11,8 +11,9 @@ module.exports = {
       arena: 'arena.footy.hsg.maya.4da'
     }
   },
+
   solver: {
-    side: 'away', // 'home' | 'away'
+    side: 'home',
     seed: 42
   }
 };

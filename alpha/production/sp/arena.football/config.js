@@ -7,9 +7,10 @@ module.exports = {
       address: 'arena.footy.hsg.maya.4da',
       context: {}
     },
+
     peers: {
-      solverHome: 'solver.home.hsg.maya.4da',
-      solverAway: 'solver.away.hsg.maya.4da'
+      solverHome: 'team.manchester.hsg.maya.4da',
+      solverAway: 'team.realmadrid.hsg.maya.4da'
     }
   },
   match: {

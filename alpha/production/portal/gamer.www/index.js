@@ -4,7 +4,8 @@ class Console extends require('./system') {
   constructor(cfg) {
     super(cfg.access, false);
     this.client = cfg.client;
-    this.side = config.side || (this.address.includes('away') ? 'away' : 'home');
+    this.side = config.side?.id || 'home';
+    this.teamAddr = config.side?.address || config.peers?.team;
 
     this.connect(this.host);
   }
@@ -58,17 +59,14 @@ class Console extends require('./system') {
   handleClientRequest(action, payload = {}) {
     switch (action) {
       case 'suggest_target': {
-        // Player is Team Leader: send tactical decision directly to owned Team SP
-        const teamAddr = config.peers?.team;
-        if (teamAddr && payload.col !== undefined && payload.row !== undefined) {
-          this.request(this.address, teamAddr, 'suggest_target', {
+        if (this.teamAddr && payload.col !== undefined && payload.row !== undefined) {
+          this.request(this.address, this.teamAddr, 'suggest_target', {
             col: Number(payload.col),
             row: Number(payload.row)
           });
         }
         break;
       }
-
       case 'clear_target': {
         const teamAddr = config.peers?.team;
         if (teamAddr) {
