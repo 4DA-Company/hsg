@@ -65,6 +65,17 @@ export class Dashboard extends Component {
         this._applyArenaState(arenaState);
       }
     }
+
+    if (payload.id === 'target_locked') {
+      const tz = payload.data?.target;
+      if (tz) {
+        document.state.targetZone = tz;
+        const targetEl = this.get('target-readout');
+        if (targetEl) targetEl.textContent = `LOCKED (${tz.col}, ${tz.row})`;
+        if (document.state.arena) this._applyArenaState(document.state.arena);
+      }
+      return;
+    }
   }
 
   _mountOfficialFeed() {

@@ -13,6 +13,11 @@ module.exports = {
     },
     peers: {
         football : 'arena.footy.hsg.maya.4da',
-        broadcaster: 'broadcaster.blueskies.hsg.maya.4da'
-    }
+        broadcaster: 'broadcaster.blueskies.hsg.maya.4da',
+        team: 'home.team.manchester.hsg.maya.4da'        
+    },
+
+    side: 'home'
+
+
 }

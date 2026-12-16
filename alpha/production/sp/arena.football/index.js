@@ -106,19 +106,6 @@ case 'subscribe': {
         break;
       }
 
-      case 'suggest_target': {
-        const side = data.side || this._resolveSideForAddress(from) || 'home';
-        const solverAddr = side === 'away' ? this.peers?.solverAway : this.peers?.solverHome;
-        if (solverAddr) {
-          this.notify(this.address, solverAddr, 'suggest_target', {
-            col: data.col,
-            row: data.row
-          });
-        }
-        this.response(packet, id, { accepted: true, side });
-        break;
-      }
-
       case 'reset':
         this.engine.reset();
         this.hosting.broadcast('match_reset', this.engine.getBroadcastState());
